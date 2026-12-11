@@ -553,9 +553,9 @@ skill names or omit the `skills` list to mean "all skills from this source."
 All-skills installs use the skills CLI wildcard (`--skill "*"`) instead of the
 CLI `--all` shortcut so facet's explicit agent scope is preserved. When a skill
 entry omits `agents`, facet targets the default skill agents: `claude-code`,
-`cursor`, `codex`, and `pi`. The Pi skill agent name passed to `npx skills` is
-`pi`; Pi does not add permissions or MCP behavior. Unscoped MCP entries do not
-target `pi`.
+`cursor`, `codex`, `pi`, and `antigravity`. The Pi skill agent name passed to
+`npx skills` is `pi`; Pi does not add permissions or MCP behavior. Unscoped MCP
+entries do not target `pi`.
 
 For Claude Code, MCP servers are registered at user scope via
 `claude mcp add --scope user` (and removed via

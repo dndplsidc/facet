@@ -77,6 +77,7 @@ func Resolve(cfg *profile.AIConfig) EffectiveAIConfig {
 // entry does not specify an explicit agents list. This keeps the user's home
 // directory clean by not creating skill folders for every possible agent.
 var DefaultSkillAgents = map[string]bool{
+	"antigravity": true,
 	"claude-code": true,
 	"cursor":      true,
 	"codex":       true,

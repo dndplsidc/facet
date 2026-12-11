@@ -94,9 +94,9 @@ Each skill entry has:
   from the source are installed** using the skills CLI wildcard (`--skill "*"`) while
   preserving facet's explicit agent list.
 - `agents`: optional list limiting installation to specific agents. When omitted,
-  skills are installed for `claude-code`, `cursor`, `codex`, and `pi` only (not every
-  agent in `ai.agents`). To target other agents, list them explicitly. The Pi
-  agent name passed to `npx skills` is `pi`.
+  skills are installed for `claude-code`, `cursor`, `codex`, `pi`, and
+  `antigravity` only (not every agent in `ai.agents`). To target other agents,
+  list them explicitly. The Pi agent name passed to `npx skills` is `pi`.
 
 facet reconciles skills on every `facet apply`. If a previously managed source is
 removed or narrowed to fewer skills, facet removes the no-longer-declared skills
