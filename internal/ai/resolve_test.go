@@ -150,7 +150,7 @@ func TestResolve_AllSkillsWithAgentScoping(t *testing.T) {
 
 func TestResolve_SkillDefaultAgents_ExcludesNonDefault(t *testing.T) {
 	cfg := &profile.AIConfig{
-		Agents: []string{"claude-code", "cursor", "codex", "pi", "copilot", "gemini"},
+		Agents: []string{"claude-code", "cursor", "codex", "pi", "antigravity", "copilot", "gemini"},
 		Skills: []profile.SkillEntry{
 			{Source: "github.com/example/skills", Skills: []string{"shared-skill"}},
 		},
@@ -158,13 +158,14 @@ func TestResolve_SkillDefaultAgents_ExcludesNonDefault(t *testing.T) {
 
 	result := Resolve(cfg)
 	require.NotNil(t, result)
-	assert.Len(t, result, 6)
+	assert.Len(t, result, 7)
 
 	// Default agents get the skill.
 	assert.Len(t, result["claude-code"].Skills, 1)
 	assert.Len(t, result["cursor"].Skills, 1)
 	assert.Len(t, result["codex"].Skills, 1)
 	assert.Len(t, result["pi"].Skills, 1)
+	assert.Len(t, result["antigravity"].Skills, 1)
 
 	// Non-default agents do NOT get the skill.
 	assert.Len(t, result["copilot"].Skills, 0)

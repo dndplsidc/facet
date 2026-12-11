@@ -310,7 +310,7 @@ ai:
       args: ["@anthropic/mcp-playwright"]
 ```
 
-Skills without an explicit `agents` list default to `claude-code`, `cursor`, `codex`, and `pi`; the skills CLI name for Pi is `pi`. Installs are global (`-g`). Omitting `skills` requests `--skill "*"` with explicit agent scoping. Sources include GitHub repos, private SSH URLs, and local paths.
+Skills without an explicit `agents` list default to `claude-code`, `cursor`, `codex`, `pi`, and `antigravity`; the skills CLI name for Pi is `pi`. Installs are global (`-g`). Omitting `skills` requests `--skill "*"` with explicit agent scoping. Sources include GitHub repos, private SSH URLs, and local paths.
 
 When a previously Facet-managed skill is removed entirely, facet removes that name across all CLI-supported agents without `-a` filters. The CLI cleans both `~/.agents/skills/<name>` and its global lock entry, including when Cline or another shared consumer is detected. If Codex, Cursor, or Pi still needs the skill, shared storage remains and removal is scoped to dropped agents. An agent reduction leaving only Claude Code triggers global removal followed by native copies; native-only installs use `--copy`. Codex/Cursor/Pi still use `.agents/skills` even with `--copy`.
 

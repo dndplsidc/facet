@@ -122,7 +122,8 @@ assert_json_field "$HOME/.facet/.state.json" '.ai.skills[0].source' '@org/pi-ski
 assert_json_field "$HOME/.facet/.state.json" '.ai.skills[0].agents[0]' 'pi'
 echo "  pi skill: installed using npx skills agent name pi"
 
-# Test 5: Unscoped skills default to the supported skill agents, including pi.
+# Test 5: Unscoped skills default to the supported skill agents, including pi
+# and antigravity.
 cat > "$HOME/.agents/.skill-lock.json" << 'JSON'
 {
   "version": 3,
@@ -134,7 +135,7 @@ JSON
 
 cat > "$HOME/dotfiles/base.yaml" << 'YAML'
 ai:
-  agents: [claude-code, cursor, codex, pi]
+  agents: [claude-code, cursor, codex, pi, antigravity]
   skills:
     - source: "@org/default-skills"
       skills: [default-helper]
@@ -142,9 +143,10 @@ YAML
 
 : > "$HOME/.mock-ai"
 facet -c "$HOME/dotfiles" -s "$HOME/.facet" apply work > "$HOME/.apply-out" 2>&1
-assert_file_contains "$HOME/.mock-ai" "npx skills add @org/default-skills --skill default-helper -a claude-code -a codex -a cursor -a pi -g -y"
+assert_file_contains "$HOME/.mock-ai" "npx skills add @org/default-skills --skill default-helper -a antigravity -a claude-code -a codex -a cursor -a pi -g -y"
 assert_file_not_contains "$HOME/.apply-out" "no provider for agent \"pi\""
 assert_json_field "$HOME/.facet/.state.json" '.ai.skills[0].name' 'default-helper'
-assert_json_field "$HOME/.facet/.state.json" '.ai.skills[0].agents | length' '4'
-assert_json_field "$HOME/.facet/.state.json" '.ai.skills[0].agents[3]' 'pi'
-echo "  default skill agents: unscoped skills include pi"
+assert_json_field "$HOME/.facet/.state.json" '.ai.skills[0].agents | length' '5'
+assert_json_field "$HOME/.facet/.state.json" '.ai.skills[0].agents[0]' 'antigravity'
+assert_json_field "$HOME/.facet/.state.json" '.ai.skills[0].agents[4]' 'pi'
+echo "  default skill agents: unscoped skills include pi and antigravity"
